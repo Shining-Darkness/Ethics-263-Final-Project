@@ -1,0 +1,53 @@
+choice-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    width: 100%;
+}
+
+/* When wrapping a <card-grid>, let the grid handle layout */
+choice-selector:has(> card-grid) {
+    display: block;
+}
+
+/* Default pill-style button choices (used for top selector bars) */
+choice-selector:not([data-variant="cards"]) [data-choice] {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 12px;
+
+    font-family: 'Cascadia Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+
+    background: color-mix(in srgb, var(--secondary) 24%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--secondary) 60%, transparent);
+    transition:
+        transform 150ms ease,
+        border-color 150ms ease,
+        background 150ms ease,
+        box-shadow 150ms ease;
+}
+
+choice-selector:not([data-variant="cards"]) [data-choice]:hover,
+choice-selector:not([data-variant="cards"]) [data-choice]:focus-visible {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--primary) 80%, transparent);
+    outline: none;
+}
+
+choice-selector:not([data-variant="cards"]) [data-choice][data-active="true"] {
+    background: color-mix(in srgb, var(--primary) 26%, var(--background));
+    border-color: color-mix(in srgb, var(--primary) 85%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent);
+}

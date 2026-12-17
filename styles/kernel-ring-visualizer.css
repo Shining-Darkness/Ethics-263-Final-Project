@@ -1,0 +1,103 @@
+kernel-ring-visualizer {
+    display: grid;
+    grid-template-columns: minmax(240px, 340px) minmax(0, 520px);
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+@media (max-width: 760px) {
+    kernel-ring-visualizer {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 1.75rem;
+    }
+}
+
+kernel-ring-visualizer > [data-section="details"] {
+    box-sizing: border-box;
+    width: min(520px, 100%);
+    padding: 1.25rem 1.5rem;
+
+    border-radius: 18px;
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--secondary) 22%, var(--background)),
+        color-mix(in srgb, var(--secondary) 12%, var(--background))
+    );
+    border: 1px solid color-mix(in srgb, var(--secondary) 50%, transparent);
+    box-shadow:
+        0 10px 28px -6px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+kernel-ring-visualizer [data-panel] {
+    display: grid;
+    gap: 0.45rem;
+    line-height: 1.5;
+    animation: panel-enter 180ms ease-out;
+}
+
+kernel-ring-visualizer [data-panel][hidden] {
+    display: none;
+}
+
+@keyframes panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+kernel-ring-visualizer [data-section="details"] :is(h3, h5, p) {
+    margin: 0;
+}
+
+/* Primary title ("Ring Details", "Ring 0 — Kernel Mode", etc.) */
+kernel-ring-visualizer [data-section="details"] h3 {
+    font-size: 1.25rem;
+    color: color-mix(in srgb, var(--primary) 82%, var(--text));
+    margin-bottom: 0.25rem;
+}
+
+/* Subheaders ("Privilege Level Permissions", etc.) */
+kernel-ring-visualizer [data-section="details"] h5 {
+    font-size: 0.95rem;
+    margin-top: 0.65rem;
+    color: color-mix(in srgb, var(--secondary) 45%, var(--text));
+}
+
+/* Body text */
+kernel-ring-visualizer [data-section="details"] p {
+    font-size: 0.925rem;
+    color: color-mix(in srgb, var(--text) 78%, var(--background));
+}
+
+/* Bullet lists inside ring detail panels */
+kernel-ring-visualizer [data-section="details"] ul {
+    margin: 0.15rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: color-mix(in srgb, var(--text) 78%, var(--background));
+}
+
+kernel-ring-visualizer [data-section="details"] code {
+    font-family: 'Cascadia Mono', monospace;
+    font-size: 0.85em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--secondary) 28%, var(--background));
+}
+
+kernel-ring-visualizer [data-section="details"] .ring-more {
+    margin-top: 0.6rem;
+    font-size: 0.88rem;
+}

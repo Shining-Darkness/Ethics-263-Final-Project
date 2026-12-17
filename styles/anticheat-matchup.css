@@ -1,0 +1,302 @@
+anticheat-matchup {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    width: 100%;
+
+    --status-protected: #4ade80;
+    --status-partial: #fbbf24;
+    --status-vulnerable: #f87171;
+}
+
+anticheat-matchup .matchup-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+}
+
+anticheat-matchup .matchup-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+anticheat-matchup .matchup-controls choice-selector {
+    width: auto;
+}
+
+anticheat-matchup .matchup-label {
+    font-family: 'Cascadia Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--text) 78%, transparent);
+}
+
+anticheat-matchup .tab-sub {
+    font-size: 0.78rem;
+    font-weight: 400;
+    opacity: 0.75;
+}
+
+anticheat-matchup .matchup-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 12px;
+
+    font-family: 'Cascadia Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+
+    background: color-mix(in srgb, var(--secondary) 24%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--secondary) 60%, transparent);
+    transition: transform 150ms ease, border-color 150ms ease;
+}
+
+anticheat-matchup .matchup-toggle:hover,
+anticheat-matchup .matchup-toggle:focus-visible {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--primary) 80%, transparent);
+    outline: none;
+}
+
+/* Threat description strip (uses <section-card variant="bubble">) */
+anticheat-matchup [data-threat] {
+    animation: matchup-enter 180ms ease-out;
+}
+
+anticheat-matchup [data-threat][hidden],
+anticheat-matchup [data-section="options"][hidden],
+anticheat-matchup [data-options-for][hidden],
+anticheat-matchup [data-panel][hidden] {
+    display: none;
+}
+
+/* Collapsible options area */
+anticheat-matchup [data-section="options"] {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+/* Status legend */
+anticheat-matchup .matchup-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: 'Cascadia Mono', monospace;
+    font-size: 0.82rem;
+    color: color-mix(in srgb, var(--text) 82%, transparent);
+}
+
+anticheat-matchup .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+anticheat-matchup .legend-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 999px;
+}
+
+anticheat-matchup .legend-item[data-status="protected"] .legend-dot { background: var(--status-protected); }
+anticheat-matchup .legend-item[data-status="partial"] .legend-dot { background: var(--status-partial); }
+anticheat-matchup .legend-item[data-status="vulnerable"] .legend-dot { background: var(--status-vulnerable); }
+
+/* Selectable option cards inside <card-grid cols="2"> */
+anticheat-matchup .option-card {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    text-align: left;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 7.25rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: 16px;
+    color: var(--text);
+    cursor: pointer;
+
+    background: color-mix(in srgb, var(--secondary) 16%, var(--background));
+    border: 2px solid color-mix(in srgb, var(--secondary) 50%, transparent);
+    transition:
+        transform 150ms ease,
+        border-color 150ms ease,
+        background 150ms ease,
+        box-shadow 150ms ease;
+}
+
+anticheat-matchup .option-card[data-status="protected"] {
+    background: color-mix(in srgb, var(--status-protected) 10%, var(--background));
+    border-color: color-mix(in srgb, var(--status-protected) 52%, transparent);
+}
+
+anticheat-matchup .option-card[data-status="partial"] {
+    background: color-mix(in srgb, var(--status-partial) 10%, var(--background));
+    border-color: color-mix(in srgb, var(--status-partial) 52%, transparent);
+}
+
+anticheat-matchup .option-card[data-status="vulnerable"] {
+    background: color-mix(in srgb, var(--status-vulnerable) 11%, var(--background));
+    border-color: color-mix(in srgb, var(--status-vulnerable) 55%, transparent);
+}
+
+anticheat-matchup .option-card:hover,
+anticheat-matchup .option-card:focus-visible {
+    transform: translateY(-2px);
+    outline: none;
+}
+
+anticheat-matchup .option-card[data-active="true"] {
+    box-shadow:
+        0 0 0 2px var(--text),
+        0 10px 24px -10px rgba(0, 0, 0, 0.55);
+}
+
+anticheat-matchup .option-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+anticheat-matchup .option-layer {
+    font-family: 'Cascadia Mono', monospace;
+    font-size: 0.78rem;
+    opacity: 0.8;
+}
+
+anticheat-matchup .option-title {
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+anticheat-matchup .option-blurb {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: color-mix(in srgb, var(--text) 85%, transparent);
+}
+
+/* Status pills */
+anticheat-matchup .status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    font-family: 'Cascadia Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+anticheat-matchup .status-pill[data-status="protected"] {
+    color: var(--status-protected);
+    background: color-mix(in srgb, var(--status-protected) 18%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--status-protected) 55%, transparent);
+}
+
+anticheat-matchup .status-pill[data-status="partial"] {
+    color: var(--status-partial);
+    background: color-mix(in srgb, var(--status-partial) 18%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--status-partial) 55%, transparent);
+}
+
+anticheat-matchup .status-pill[data-status="vulnerable"] {
+    color: var(--status-vulnerable);
+    background: color-mix(in srgb, var(--status-vulnerable) 18%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--status-vulnerable) 55%, transparent);
+}
+
+/* Swappable detail panel (uses <section-card variant="callout">) */
+anticheat-matchup [data-section="details"] [data-panel] {
+    animation: matchup-enter 180ms ease-out;
+}
+
+anticheat-matchup .detail-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+anticheat-matchup .detail-eyebrow {
+    margin: 0 0 0.25rem;
+    font-family: 'Cascadia Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+}
+
+anticheat-matchup .detail-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+anticheat-matchup .detail-block h4 {
+    margin: 0 0 0.4rem;
+    font-size: 0.95rem;
+    font-family: 'Cascadia Mono', monospace;
+    color: color-mix(in srgb, var(--primary) 80%, var(--text));
+}
+
+anticheat-matchup .detail-block p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+anticheat-matchup .detail-actions {
+    margin-top: 1.1rem;
+}
+
+@keyframes matchup-enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+anticheat-matchup [data-section="details"] section-card[data-panel]:has(.status-pill[data-status="protected"]) {
+    --panel-accent: var(--status-protected);
+}
+
+anticheat-matchup [data-section="details"] section-card[data-panel]:has(.status-pill[data-status="partial"]) {
+    --panel-accent: var(--status-partial);
+}
+
+anticheat-matchup [data-section="details"] section-card[data-panel]:has(.status-pill[data-status="vulnerable"]) {
+    --panel-accent: var(--status-vulnerable);
+}
+
+anticheat-matchup [data-section="details"] section-card[data-panel]:has(.status-pill[data-status]) {
+    background: color-mix(in srgb, var(--panel-accent) 10%, var(--background));
+    border-color: color-mix(in srgb, var(--panel-accent) 52%, transparent);
+    border-left-color: var(--panel-accent);
+}
+

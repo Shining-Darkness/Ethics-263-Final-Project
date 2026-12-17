@@ -1,0 +1,12 @@
+content-stack {
+  display: grid;
+  gap: 2rem;
+}
+
+content-stack[gap="sm"] {
+  gap: 1rem;
+}
+
+content-stack[gap="lg"] {
+  gap: 2.75rem;
+}

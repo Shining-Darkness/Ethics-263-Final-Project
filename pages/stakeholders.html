@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stakeholders — Kernel-Level Anti-Cheat Ethics</title>
+    <link rel="stylesheet" href="../styles/default.css">
+    <link rel="stylesheet" href="../styles/primitives.css">
+    <link rel="stylesheet" href="../styles/site-header.css">
+    <link rel="stylesheet" href="../styles/profile-badge.css">
+    <link rel="stylesheet" href="../styles/content-stack.css">
+    <link rel="stylesheet" href="../styles/section-card.css">
+    <link rel="stylesheet" href="../styles/card-grid.css">
+    <link rel="stylesheet" href="../styles/guided-nav.css">
+    <link rel="stylesheet" href="../styles/action-button.css">
+    <link rel="stylesheet" href="../styles/site-footer.css">
+</head>
+
+<body>
+    <site-header>
+        <header class="site-header">
+            <div class="nav-bar">
+                <!-- Left: Two GitHub profile badge links -->
+                <div aria-label="Contributors" class="nav-badges">
+                    <profile-badge href="https://github.com/Shining-Darkness" src="https://avatars.githubusercontent.com/u/105531847?v=4" label="Contributor 1 GitHub">
+                        <a href="https://github.com/Shining-Darkness" aria-label="Contributor 1 GitHub" target="_blank" rel="noopener noreferrer" class="profile-badge">
+                            <img src="https://avatars.githubusercontent.com/u/105531847?v=4" alt="Contributor 1 GitHub" width="40" height="40">
+                        </a></profile-badge>
+                    <profile-badge href="https://github.com/galvin2" src="https://avatars.githubusercontent.com/u/248548605?v=4" label="Contributor 2 GitHub">
+                        <a href="https://github.com/galvin2" aria-label="Contributor 2 GitHub" target="_blank" rel="noopener noreferrer" class="profile-badge">
+                            <img src="https://avatars.githubusercontent.com/u/248548605?v=4" alt="Contributor 2 GitHub" width="40" height="40">
+                        </a></profile-badge>
+                </div>
+                <!-- Center-left: Site Name -->
+                <div class="nav-title">
+                    <a href="index.html">Ethics - 263</a>
+                </div>
+                <!-- Right: Primary Navigation -->
+                <nav aria-label="Primary" class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="intro.html">Intro</a>
+                    <a href="tech-interactive.html">Tech &#x26; Interactive</a>
+                    <a href="stakeholders.html">Stakeholders</a>
+                    <a href="options-ethics.html">Options &#x26; Ethics</a>
+                    <a href="discussion.html">Discussion</a>
+                </nav>
+            </div>
+        </header>
+    </site-header>
+    <main>
+        <content-stack>
+            <h1>Stakeholders</h1>
+            <section-card>
+                <h2>1. Game Developers &#x26; Companies</h2>
+                <p> The studios and publishers that build, publish, and maintain competitive multiplayer games. They fund and integrate anti-cheat technology, either licensing and embedding third-party software via SDKs (like Easy Anti-Cheat or BattlEye), or funding internal teams to build custom, in-house solutions alongside their core game code (like Riot Vanguard). </p>
+                <h3>Key Impacts</h3>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h4>Fair Play, Community Health &#x26; Revenue</h4>
+                        <p> Anti-cheat software allows studios and publishers to enforce fair play in their online competitive multiplayer games, helping to maintain community health and ongoing revenue from the project. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Backlash, Vulnerabilities &#x26; Instability</h4>
+                        <p> They also face the potential risk of backlash if their anti-cheat doesn't perform as expected or introduces vulnerabilities or instability to user systems. </p>
+                    </section-card>
+                </card-grid>
+                <h3>Core Interest</h3>
+                <p> Studios and publishers rely on anti-cheats to be reliable, effective, and installed by users, while aiming to keep them as unobtrusive and low-overhead as possible to protect player sentiment. </p>
+            </section-card>
+            <section-card>
+                <h2>2. Anti-Cheat Vendors</h2>
+                <p> The specialized third-party security companies and engineering teams (such as Epic Games' Easy Anti-Cheat or BattlEye) that design, build, maintain, and distribute kernel-level detection software as a B2B service. They supply proprietary Ring 0 drivers at various integration price points, along with telemetry infrastructure and continuous cheat-signature database updates that developers integrate directly into their game clients. </p>
+                <h3>Key Impacts</h3>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h4>End-User &#x26; Integrator Backlash</h4>
+                        <p> Because game developers rely directly on these vendors, both share similar risks. Vendors may face backlash for poor efficacy, stability issues, or practices perceived as overly invasive, from both end users and the studios purchasing their product. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Developer Adoption, Reliability &#x26; Revenue</h4>
+                        <p> When successful, vendors earn widespread adoption and sell more integrations, offering a more reliable experience than every game shipping its own unique kernel driver. </p>
+                    </section-card>
+                </card-grid>
+                <h3>Core Interest</h3>
+                <p> Maintain the reliability, efficacy, and general value proposition of their product to both their direct customers (studios) and end users to sustain adoption and stable ROI. </p>
+            </section-card>
+            <section-card>
+                <h2>3. Game Players / End Users</h2>
+                <p> The everyday consumers and competitive gamers who purchase, download, and play multiplayer titles on their personal systems. End-User License Agreements (EULAs) present these users with a binary choice: accepting the terms automatically installs the anti-cheat and grants it Ring 0 privileged access to their operating system's kernel and hardware, access strictly required just to launch the game or connect to online servers. </p>
+                <h3>Key Impacts</h3>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h4>Fairer Gameplay &#x26; Better Communities</h4>
+                        <p> Players get a more level playing field, especially in competitive multiplayer games. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Increased Security Vulnerabilities</h4>
+                        <p> Operating at Ring 0 means any flaw or exploit in the anti-cheat driver gives attackers a massive attack vector into the player's entire machine. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>System Instability &#x26; Crashes</h4>
+                        <p> Unlike isolated user-level apps, a bug or conflict in a kernel driver can take down the whole operating system, causing blue screens (BSODs), boot failures, or clashes with legitimate hardware/peripheral drivers. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Privacy &#x26; Surveillance Concerns</h4>
+                        <p> Unrestricted system access gives the software technical visibility into non-gaming files, processes, and background activity. Always-on systems like Vanguard monitor from boot to shutdown even when the game isn't open. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Persistent Software &#x26; Lack of Transparency</h4>
+                        <p> Many players don't fully understand the permissions they grant when clicking "install," and some anti-cheat services or drivers remain left behind even after uninstalling the game. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Platform &#x26; Accessibility Lockouts</h4>
+                        <p> Because most kernel-level anti-cheats rely heavily on Windows kernel architecture, players on Linux, macOS, and the Steam Deck are often locked out entirely. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Minor Performance Overhead</h4>
+                        <p> Always-on background anti-cheats still consume additional system resources that can impact performance, increase power consumption, or conflict with other background tools. </p>
+                    </section-card>
+                </card-grid>
+                <h3>Core Interest</h3>
+                <p> Get the best deal out of the trade-off, the fewest cheaters in exchange for the lowest possible privacy, security, and stability downsides. </p>
+            </section-card>
+            <section-card>
+                <h2>4. Cheat Developers / Vendors</h2>
+                <p> The commercial vendors, organized groups, and independent developers who reverse-engineer multiplayer titles, build unauthorized modifications (such as aimbots and wallhacks), and distribute them on a black-market or subscription basis. They continuously engineer bypasses to circumvent Ring 0 detection mechanisms, hardware ID (HWID) bans, and memory integrity checks. </p>
+                <h3>Key Impacts</h3>
+                <card-grid cols="3">
+                    <section-card variant="bubble">
+                        <h4>An Escalation Arms Race</h4>
+                        <p> Aggressive kernel-level anti-cheats force cheat developers to adopt increasingly sophisticated, evasive, and invasive techniques, driving both sides deeper into the user's system. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Economic Disruption &#x26; Legal Prosecution</h4>
+                        <p> Effective anti-cheats dent cheat sales and disrupt black-market revenue streams, while high-profile vendors face lawsuits and cease-and-desist actions from major publishers where jurisdictions allow. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Cat-and-Mouse Signature Evasion</h4>
+                        <p> Frequent signature updates, heuristic scans, and server-side telemetry shifts can break existing cheats overnight, eroding customer trust in paid subscriptions if developers can't keep up. </p>
+                    </section-card>
+                </card-grid>
+                <h3>Core Interest</h3>
+                <p> Keep their cheats and operations hidden, protect their reverse-engineering methods, and continuously bypass evolving security controls, with users' systems as the primary battleground. </p>
+            </section-card>
+            <section-card>
+                <h2>5. OS and Kernel Driver Developers</h2>
+                <p> The developers and maintainers of operating systems (primarily Microsoft Windows) and core kernel infrastructure who design and maintain the low-level APIs and system architecture that kernel-level anti-cheat software hooks into at Ring 0. </p>
+                <h3>Key Impacts</h3>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h4>Unreliability Blame &#x26; Backlash</h4>
+                        <p> When a third-party kernel anti-cheat crashes it can make the operating system itself look unstable to everyday users, even though it isn't the OS developer's fault. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Reputational Damage from Vulnerabilities</h4>
+                        <p> Security flaws or exploits introduced by third-party anti-cheat drivers operating deep in the kernel reflect poorly on the OS's overall perception of security, stability, and trust. </p>
+                    </section-card>
+                </card-grid>
+                <h3>Core Interest</h3>
+                <p> Support the software users choose to install while keeping the operating system stable, maintaining clean APIs, and upholding their reputation for security and reliability. </p>
+            </section-card>
+            <section-card variant="callout">
+                <h2>Summary</h2>
+                <p> Kernel-level anti-cheat sits at the intersection of five competing sets of priorities. Developers and vendors pursue competitive integrity and revenue; cheat developers escalate the arms race in response; OS maintainers absorb the reputational fallout when third-party drivers fail; and players shoulder the privacy, security, and compatibility risks on their own machines just to play fair matches. </p>
+            </section-card>
+            <guided-nav>
+                <nav aria-label="Guided navigation">
+                    <div class="slot-prev"><action-button>
+                            <a href="tech-interactive.html">← Prev</a></action-button></div>
+                    <div class="slot-next"><action-button>
+                            <a href="options-ethics.html">Next →</a></action-button></div>
+                </nav>
+            </guided-nav>
+        </content-stack>
+    </main>
+    <site-footer>
+        <footer>
+            <nav aria-label="Footer navigation">
+                <a href="bibliography.html">Bibliography &#x26; Resources</a>
+            </nav>
+        </footer>
+    </site-footer>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+guided-nav {
+  display: block;
+  width: 100%;
+}
+
+guided-nav > nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+guided-nav > nav > .slot-prev {
+  justify-self: start;
+}
+
+guided-nav > nav > .slot-next {
+  justify-self: end;
+}
+
+
+guided-nav > nav > :is(.slot-prev, .slot-next) > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  guided-nav > nav > :is(.slot-prev, .slot-next) {
+    justify-self: stretch;
+  }
+
+  guided-nav > nav > :is(.slot-prev, .slot-next) > action-button {
+    display: block;
+    width: 100%;
+  }
+
+  guided-nav > nav > :is(.slot-prev, .slot-next) action-button > :is(button, a) {
+    min-width: 0;
+    padding: 0.75rem 1rem;
+  }
+}

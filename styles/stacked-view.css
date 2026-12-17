@@ -1,0 +1,45 @@
+stacked-view {
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+stacked-view > [data-layer] {
+    grid-area: 1 / 1;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    display: grid;
+    place-items: center;
+    transition: transform 150ms ease, filter 150ms ease, opacity 150ms ease;
+}
+
+stacked-view > [data-layer] svg {
+    display: block;
+}
+
+stacked-view > [data-layer]:hover {
+    transform: scale(1.02);
+}
+
+stacked-view > [data-layer]:focus-visible {
+    outline: 3px solid #f6e05e;
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+/* Selected layer: subtle lift + glow that follows the SVG/icon silhouette */
+stacked-view > [data-layer][data-active="true"] {
+    transform: translateY(-4px) scale(1.04);
+    filter:
+        drop-shadow(0 0 10px rgba(246, 224, 94, 0.85))
+        drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
+}
+
+/* Dim non-active layers slightly whenever a layer is selected */
+stacked-view:has(> [data-layer][data-active="true"]) > [data-layer]:not([data-active="true"]) {
+    filter: brightness(0.75);
+}

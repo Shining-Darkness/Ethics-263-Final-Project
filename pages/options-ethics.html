@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Options &#x26; Ethics — Kernel-Level Anti-Cheat Ethics</title>
+    <link rel="stylesheet" href="../styles/default.css">
+    <link rel="stylesheet" href="../styles/primitives.css">
+    <link rel="stylesheet" href="../styles/site-header.css">
+    <link rel="stylesheet" href="../styles/profile-badge.css">
+    <link rel="stylesheet" href="../styles/content-stack.css">
+    <link rel="stylesheet" href="../styles/section-card.css">
+    <link rel="stylesheet" href="../styles/card-grid.css">
+    <link rel="stylesheet" href="../styles/action-button.css">
+    <link rel="stylesheet" href="../styles/guided-nav.css">
+    <link rel="stylesheet" href="../styles/site-footer.css">
+</head>
+
+<body>
+    <site-header>
+        <header class="site-header">
+            <div class="nav-bar">
+                <!-- Left: Two GitHub profile badge links -->
+                <div aria-label="Contributors" class="nav-badges">
+                    <profile-badge href="https://github.com/Shining-Darkness" src="https://avatars.githubusercontent.com/u/105531847?v=4" label="Contributor 1 GitHub">
+                        <a href="https://github.com/Shining-Darkness" aria-label="Contributor 1 GitHub" target="_blank" rel="noopener noreferrer" class="profile-badge">
+                            <img src="https://avatars.githubusercontent.com/u/105531847?v=4" alt="Contributor 1 GitHub" width="40" height="40">
+                        </a></profile-badge>
+                    <profile-badge href="https://github.com/galvin2" src="https://avatars.githubusercontent.com/u/248548605?v=4" label="Contributor 2 GitHub">
+                        <a href="https://github.com/galvin2" aria-label="Contributor 2 GitHub" target="_blank" rel="noopener noreferrer" class="profile-badge">
+                            <img src="https://avatars.githubusercontent.com/u/248548605?v=4" alt="Contributor 2 GitHub" width="40" height="40">
+                        </a></profile-badge>
+                </div>
+                <!-- Center-left: Site Name -->
+                <div class="nav-title">
+                    <a href="index.html">Ethics - 263</a>
+                </div>
+                <!-- Right: Primary Navigation -->
+                <nav aria-label="Primary" class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="intro.html">Intro</a>
+                    <a href="tech-interactive.html">Tech &#x26; Interactive</a>
+                    <a href="stakeholders.html">Stakeholders</a>
+                    <a href="options-ethics.html">Options &#x26; Ethics</a>
+                    <a href="discussion.html">Discussion</a>
+                </nav>
+            </div>
+        </header>
+    </site-header>
+    <main>
+        <content-stack>
+            <h1>Options and Ethics</h1>
+            <section-card>
+                <h2>Option 1: Use Kernel-Level Anti-Cheat</h2>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h3>Pros</h3>
+                        <ul>
+                            <li> Running at the kernel level lets the anti-cheat see all system resources and inspect their state directly, rather than being boxed into user space where cheats can hide from them in kernel space (Ring 0). </li>
+                        </ul>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h3>Cons</h3>
+                        <ul>
+                            <li> Giving closed-source software kernel-level privileges hands it deep control over the entire machine without full visibility of what it is doing. </li>
+                            <li> If it has a bug or security flaw, the blast radius isn't just a crashed game. </li>
+                            <li> Significant errors at this level can destabilize the entire OS or introduce new security vulnerabilities. </li>
+                        </ul>
+                    </section-card>
+                </card-grid>
+                <h3>Stakeholder Impacts</h3>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h4>Players</h4>
+                        <p> Get fairer matches, though they may push back on handing over deep system access or experience frustration with compatibility issues. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Game Developers</h4>
+                        <p> Spend less time worrying about and fighting a losing battle against a plethora of basic client-side cheats, though this comes at the cost of higher support overhead and potential loss of user trust. </p>
+                    </section-card>
+                </card-grid>
+                <section-card variant="callout">
+                    <h3>Justice / Fairness Lens</h3>
+                    <p> Moves closer to a fair playing field, but forces a direct trade-off between fair play and user control over their own machine (law enforcement vs. surveillance). </p>
+                </section-card>
+            </section-card>
+            <section-card>
+                <h2>Option 2: Virtualization</h2>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h3>Pros</h3>
+                        <ul>
+                            <li> Running inside a virtualization layer provides isolation and control over system state and access, making it harder for cheats to tamper with the game. </li>
+                            <li> Ideally, this solution provides the same end result as kernel-level anti-cheat without sacrificing privacy. </li>
+                        </ul>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h3>Cons</h3>
+                        <ul>
+                            <li> It is more taxing on the user's hardware, requiring slightly more computing power to run the game at the same speed and possibly making it run more poorly. </li>
+                            <li> It may lead to a reduction in accessibility, higher hardware barriers to competitive play, and fewer game sales. </li>
+                            <li> It can also block legitimate (arguable) game modifications (modding) or reverse engineering. </li>
+                        </ul>
+                    </section-card>
+                </card-grid>
+                <h3>Stakeholder Impacts</h3>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h4>Players</h4>
+                        <p> Players get strong protection against cheaters, though players on slower hardware may lose performance or access to the game, and modders lose or face heavy restrictions on modifying the game. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Developers</h4>
+                        <p> Developers get solid cheat prevention, though they risk losing sales and dealing with pushback over performance and modding limits. </p>
+                    </section-card>
+                </card-grid>
+                <section-card variant="callout">
+                    <h3>Communitarian Lens</h3>
+                    <p> From a communitarian perspective, this could help the community as a whole by attracting more players and keeping cheating low, as long as extra hardware demands don't push lower-spec players out. </p>
+                </section-card>
+            </section-card>
+            <section-card>
+                <h2>Option 3: Server-Side Detection</h2>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h3>Pros</h3>
+                        <ul>
+                            <li> Server-side detection can detect hardware-level cheats, as well as the usual software-level cheats, from the user's discrepancy from predictions or unusual behavior measured from the server. </li>
+                            <li> Because nothing extra runs on the player's PC, it avoids kernel access and extra hardware strain on the user's end. </li>
+                        </ul>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h3>Cons</h3>
+                        <ul>
+                            <li> Unfortunately, the system is super taxing on the host server and requires a lot of compute and power (every player's movement and interactions must be calculated or predicted on their machine and by the server). </li>
+                            <li> Even with novel optimizations like neural networks, there is a larger potential for negative environmental impact compared to the alternative solutions presented. </li>
+                            <li> Another primary challenge is that predictive discrepancy matching systems might not catch cheats right away if their behavior still looks close to normal play. </li>
+                        </ul>
+                    </section-card>
+                </card-grid>
+                <h3>Stakeholder Impacts</h3>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <h4>Players</h4>
+                        <p> Players would most likely see little difference in how the game runs (as compared to no anti-cheat), while getting decent protection without giving up control of their PC. </p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <h4>Developers &#x26; Hosts</h4>
+                        <p> Game server hosts and developers would need to spend much more money and computing resources to keep the game running and maintain detection models, which could also reduce the longevity of the game as a product because its servers are less sustainable. </p>
+                    </section-card>
+                </card-grid>
+                <section-card variant="callout">
+                    <h3>Utilitarian Lens</h3>
+                    <p> Through a utilitarian lens, the higher energy and infrastructure costs could hurt not only environmental stability, but also the efficiency of the servers and system in general. Because the server ends up doing a lot of duplicate computing, if that centralized duplication is more expensive than local scanning, it could reduce the longevity of the game servers and the game as a product while putting a larger toll on local infrastructure and the environment (though novel optimizations could reduce these concerns). </p>
+                </section-card>
+            </section-card>
+            <section-card variant="callout">
+                <h2>Compare Architectures</h2>
+                <p> See how these anti-cheat models and privilege boundaries compare in practice by exploring the interactive diagram. </p>
+                <action-button>
+                    <a href="tech-interactive.html">Explore Interactive Diagram →</a>
+                </action-button>
+            </section-card>
+            <guided-nav>
+                <nav aria-label="Guided navigation">
+                    <div class="slot-prev"><action-button>
+                            <a href="stakeholders.html">← Prev</a></action-button></div>
+                    <div class="slot-next"><action-button>
+                            <a href="discussion.html">Next →</a></action-button></div>
+                </nav>
+            </guided-nav>
+        </content-stack>
+    </main>
+    <site-footer>
+        <footer>
+            <nav aria-label="Footer navigation">
+                <a href="bibliography.html">Bibliography &#x26; Resources</a>
+            </nav>
+        </footer>
+    </site-footer>
+</body>
+
+</html>

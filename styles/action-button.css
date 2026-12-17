@@ -1,0 +1,85 @@
+action-button {
+  display: inline-block;
+}
+
+action-button > :is(a, button) {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  width: 100%;
+  min-width: 10.5rem;
+  min-height: 2.75rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 12px;
+
+  font-family: 'Cascadia Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--secondary) 34%, var(--background)),
+    color-mix(in srgb, var(--secondary) 22%, var(--background))
+  );
+  border: 1px solid color-mix(in srgb, var(--secondary) 70%, transparent);
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent);
+
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+/* Primary variant for hero / main entry CTAs */
+action-button[variant="primary"] > :is(a, button) {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 34%, var(--background)),
+    color-mix(in srgb, var(--primary) 20%, var(--background))
+  );
+  border-color: color-mix(in srgb, var(--primary) 75%, transparent);
+}
+
+action-button > :is(a, button):hover:not(:disabled),
+action-button > :is(a, button):focus-visible {
+  transform: translateY(-2px);
+  color: color-mix(in srgb, var(--primary) 85%, var(--text));
+  border-color: color-mix(in srgb, var(--primary) 80%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--secondary) 44%, var(--background)),
+    color-mix(in srgb, var(--secondary) 30%, var(--background))
+  );
+  outline: none;
+}
+
+action-button[variant="primary"] > :is(a, button):hover:not(:disabled),
+action-button[variant="primary"] > :is(a, button):focus-visible {
+  color: var(--text);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 44%, var(--background)),
+    color-mix(in srgb, var(--primary) 28%, var(--background))
+  );
+}
+
+action-button > :is(a, button):active:not(:disabled) {
+  transform: translateY(0);
+}
+
+action-button > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

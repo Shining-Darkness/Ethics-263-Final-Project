@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+    <link rel="stylesheet" href="../styles/default.css">
+    <link rel="stylesheet" href="../styles/primitives.css">
+    <link rel="stylesheet" href="../styles/site-header.css">
+    <link rel="stylesheet" href="../styles/profile-badge.css">
+    <link rel="stylesheet" href="../styles/content-stack.css">
+    <link rel="stylesheet" href="../styles/section-card.css">
+    <link rel="stylesheet" href="../styles/action-button.css">
+    <link rel="stylesheet" href="../styles/card-grid.css">
+    <link rel="stylesheet" href="../styles/guided-nav.css">
+    <link rel="stylesheet" href="../styles/site-footer.css">
+</head>
+
+<body>
+    <site-header>
+        <header class="site-header">
+            <div class="nav-bar">
+                <!-- Left: Two GitHub profile badge links -->
+                <div aria-label="Contributors" class="nav-badges">
+                    <profile-badge href="https://github.com/Shining-Darkness" src="https://avatars.githubusercontent.com/u/105531847?v=4" label="Contributor 1 GitHub">
+                        <a href="https://github.com/Shining-Darkness" aria-label="Contributor 1 GitHub" target="_blank" rel="noopener noreferrer" class="profile-badge">
+                            <img src="https://avatars.githubusercontent.com/u/105531847?v=4" alt="Contributor 1 GitHub" width="40" height="40">
+                        </a></profile-badge>
+                    <profile-badge href="https://github.com/galvin2" src="https://avatars.githubusercontent.com/u/248548605?v=4" label="Contributor 2 GitHub">
+                        <a href="https://github.com/galvin2" aria-label="Contributor 2 GitHub" target="_blank" rel="noopener noreferrer" class="profile-badge">
+                            <img src="https://avatars.githubusercontent.com/u/248548605?v=4" alt="Contributor 2 GitHub" width="40" height="40">
+                        </a></profile-badge>
+                </div>
+                <!-- Center-left: Site Name -->
+                <div class="nav-title">
+                    <a href="index.html">Ethics - 263</a>
+                </div>
+                <!-- Right: Primary Navigation -->
+                <nav aria-label="Primary" class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="intro.html">Intro</a>
+                    <a href="tech-interactive.html">Tech &#x26; Interactive</a>
+                    <a href="stakeholders.html">Stakeholders</a>
+                    <a href="options-ethics.html">Options &#x26; Ethics</a>
+                    <a href="discussion.html">Discussion</a>
+                </nav>
+            </div>
+        </header>
+    </site-header>
+    <main>
+        <content-stack>
+            <section-card variant="hero">
+                <h1>Kernel Level Anti-Cheat Ethics</h1>
+                <p>Exploring the ethical implications of kernel-level anti-cheat software.</p>
+                <action-button variant="primary">
+                    <a href="tech-interactive.html">Explore Interactive Diagram →</a>
+                </action-button>
+            </section-card>
+            <card-grid cols="3">
+                <section-card>
+                    <h2>Introduction</h2>
+                    <p>An overview of the key concepts and issues surrounding kernel-level anti-cheat software.</p>
+                    <action-button>
+                        <a href="intro.html">Learn More →</a>
+                    </action-button>
+                </section-card>
+                <section-card>
+                    <h2>Stakeholders</h2>
+                    <p>An analysis of the different parties affected by kernel-level anti-cheat decisions.</p>
+                    <action-button>
+                        <a href="stakeholders.html">Learn More →</a>
+                    </action-button>
+                </section-card>
+                <section-card>
+                    <h2>Options &#x26; Ethics</h2>
+                    <p>An examination of the various approaches to addressing cheating and their ethical considerations.</p>
+                    <action-button>
+                        <a href="options-ethics.html">Learn More →</a>
+                    </action-button>
+                </section-card>
+            </card-grid>
+            <guided-nav>
+                <nav aria-label="Guided navigation">
+                    <div class="slot-prev"><action-button>
+                            <button type="button" disabled>← Prev</button></action-button></div>
+                    <div class="slot-next"><action-button>
+                            <a href="intro.html">Next →</a></action-button></div>
+                </nav>
+            </guided-nav>
+        </content-stack>
+    </main>
+    <site-footer>
+        <footer>
+            <nav aria-label="Footer navigation">
+                <a href="bibliography.html">Bibliography &#x26; Resources</a>
+            </nav>
+        </footer>
+    </site-footer>
+</body>
+
+</html>

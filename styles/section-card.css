@@ -1,0 +1,141 @@
+section-card {
+  display: block;
+  box-sizing: border-box;
+  padding: 2rem 2.25rem;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--secondary) 24%, var(--background)),
+    color-mix(in srgb, var(--secondary) 15%, var(--background))
+  );
+  border: 1px solid color-mix(in srgb, var(--secondary) 60%, transparent);
+  box-shadow:
+    0 16px 36px -8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+/* Optional brighter variant for sub-panels nested inside a section-card */
+section-card[variant="bubble"] {
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--secondary) 34%, var(--background)),
+    color-mix(in srgb, var(--secondary) 22%, var(--background))
+  );
+  border-color: color-mix(in srgb, var(--secondary) 70%, transparent);
+  box-shadow:
+    0 10px 24px -6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+section-card[variant="bubble"] ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+/* Homepage welcome banner */
+section-card[variant="hero"] {
+  padding: 2.75rem 2.5rem;
+  text-align: center;
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 16%, color-mix(in srgb, var(--secondary) 22%, var(--background))),
+    color-mix(in srgb, var(--secondary) 16%, var(--background))
+  );
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+section-card[variant="hero"] > p {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+/* Inline reflection prompts and page takeaway callouts */
+section-card[variant="callout"] {
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 11%, var(--background)),
+    color-mix(in srgb, var(--secondary) 14%, var(--background))
+  );
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  border-left: 4px solid color-mix(in srgb, var(--accent) 75%, transparent);
+}
+
+section-card > h2 {
+  margin: 0 0 1.15rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--secondary) 45%, transparent);
+
+  font-family: 'Cascadia Mono', monospace;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--primary) 82%, var(--text));
+}
+
+section-card > h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  color: color-mix(in srgb, var(--primary) 82%, var(--text));
+}
+
+section-card > p {
+  margin: 0;
+  line-height: 1.65;
+  font-size: 0.975rem;
+  color: color-mix(in srgb, var(--text) 88%, var(--background));
+}
+
+section-card > p + p {
+  margin-top: 0.85rem;
+}
+
+section-card > * + callout-box {
+  margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  section-card {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  section-card[variant="bubble"] {
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+  }
+
+  section-card[variant="hero"] {
+    padding: 2rem 1.35rem;
+  }
+
+  section-card[variant="callout"] {
+    padding: 1.25rem 1.35rem;
+  }
+
+  section-card > h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Spacing when a grid sits above or below other content inside a card */
+section-card > card-grid:not(:first-child) {
+  margin-top: 1.25rem;
+}
+
+section-card > card-grid:not(:last-child) {
+  margin-bottom: 1.5rem;
+}
+
+/* Give mid-card subheadings separation from preceding blocks */
+section-card > :is(h3, h4):not(:first-child) {
+  margin-top: 1.5rem;
+}

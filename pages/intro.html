@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Introduction — Kernel-Level Anti-Cheat Ethics</title>
+    <link rel="stylesheet" href="../styles/default.css">
+    <link rel="stylesheet" href="../styles/primitives.css">
+    <link rel="stylesheet" href="../styles/site-header.css">
+    <link rel="stylesheet" href="../styles/profile-badge.css">
+    <link rel="stylesheet" href="../styles/content-stack.css">
+    <link rel="stylesheet" href="../styles/section-card.css">
+    <link rel="stylesheet" href="../styles/card-grid.css">
+    <link rel="stylesheet" href="../styles/guided-nav.css">
+    <link rel="stylesheet" href="../styles/action-button.css">
+    <link rel="stylesheet" href="../styles/site-footer.css">
+</head>
+
+<body>
+    <site-header>
+        <header class="site-header">
+            <div class="nav-bar">
+                <!-- Left: Two GitHub profile badge links -->
+                <div aria-label="Contributors" class="nav-badges">
+                    <profile-badge href="https://github.com/Shining-Darkness" src="https://avatars.githubusercontent.com/u/105531847?v=4" label="Contributor 1 GitHub">
+                        <a href="https://github.com/Shining-Darkness" aria-label="Contributor 1 GitHub" target="_blank" rel="noopener noreferrer" class="profile-badge">
+                            <img src="https://avatars.githubusercontent.com/u/105531847?v=4" alt="Contributor 1 GitHub" width="40" height="40">
+                        </a></profile-badge>
+                    <profile-badge href="https://github.com/galvin2" src="https://avatars.githubusercontent.com/u/248548605?v=4" label="Contributor 2 GitHub">
+                        <a href="https://github.com/galvin2" aria-label="Contributor 2 GitHub" target="_blank" rel="noopener noreferrer" class="profile-badge">
+                            <img src="https://avatars.githubusercontent.com/u/248548605?v=4" alt="Contributor 2 GitHub" width="40" height="40">
+                        </a></profile-badge>
+                </div>
+                <!-- Center-left: Site Name -->
+                <div class="nav-title">
+                    <a href="index.html">Ethics - 263</a>
+                </div>
+                <!-- Right: Primary Navigation -->
+                <nav aria-label="Primary" class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="intro.html">Intro</a>
+                    <a href="tech-interactive.html">Tech &#x26; Interactive</a>
+                    <a href="stakeholders.html">Stakeholders</a>
+                    <a href="options-ethics.html">Options &#x26; Ethics</a>
+                    <a href="discussion.html">Discussion</a>
+                </nav>
+            </div>
+        </header>
+    </site-header>
+    <main>
+        <content-stack>
+            <h1>Introduction</h1>
+            <section-card>
+                <h2>Case Study Introduction</h2>
+                <p> In today's world, most multiplayer games are published with some sort of anti-cheat software. These programs run on the user's machine to detect whether or not they are acting unfairly. As is often the case elsewhere, when a game gets popular the number of people trying to gain an unfair advantage increases; to combat this, anti-cheats have evolved. </p>
+                <p> Modern competitive titles increasingly rely on kernel-level anti-cheat software, such as Riot Vanguard, BattlEye, and Easy Anti-Cheat, that demands Ring 0 root access to the operating system. While designed to protect fair play, granting closed-source software the deepest level of control over a personal computer introduces significant technical and ethical dilemmas around privacy, security, and user sovereignty. </p>
+                <p>
+                    <strong>Further reading:</strong>
+                    <a href="https://www.makeuseof.com/kernel-level-anti-cheat-has-gotten-way-too-invasive-and-we-somehow-normalized-it/" target="_blank" rel="noopener noreferrer"> Kernel-Level Anti-Cheat Has Gotten Way Too Invasive, and We Somehow Normalized It (MakeUseOf) </a>
+                </p>
+            </section-card>
+            <section-card>
+                <h2>Core Ethical Issues</h2>
+                <p> Moving anti-cheat enforcement into the operating system kernel shifts the balance of power between game studios and players, raising the ethical concerns of: </p>
+                <card-grid cols="2">
+                    <section-card variant="bubble">
+                        <p><strong>Power asymmetry</strong> between developers and end users.</p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <p><strong>Balancing fair play against pervasive surveillance</strong> on personal machines.</p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <p><strong>False binary choices:</strong> surrendering deep system control or abandoning the games players paid for and enjoy.</p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <p><strong>Social coercion and lack of informed consent</strong> buried inside lengthy End-User License Agreements (EULAs).</p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <p><strong>Erosion of device ownership, control, and user trust</strong> when third-party drivers remain active even outside gameplay.</p>
+                    </section-card>
+                    <section-card variant="bubble">
+                        <p><strong>Imposed systemic security vulnerabilities,</strong> where a flaw in a Ring 0 anti-cheat driver exposes the entire operating system.</p>
+                    </section-card>
+                </card-grid>
+            </section-card>
+            <section-card variant="callout">
+                <h2>Reflection</h2>
+                <p> Before diving into the stakeholders and ethical frameworks, consider what permissions you actually hand over when you click "Install." How does Ring 0 access compare to standard applications, and what could alternatives be? </p>
+            </section-card>
+            <guided-nav>
+                <nav aria-label="Guided navigation">
+                    <div class="slot-prev"><action-button>
+                            <a href="index.html">← Prev</a></action-button></div>
+                    <div class="slot-next"><action-button>
+                            <a href="tech-interactive.html">Next →</a></action-button></div>
+                </nav>
+            </guided-nav>
+        </content-stack>
+    </main>
+    <site-footer>
+        <footer>
+            <nav aria-label="Footer navigation">
+                <a href="bibliography.html">Bibliography &#x26; Resources</a>
+            </nav>
+        </footer>
+    </site-footer>
+</body>
+
+</html>
